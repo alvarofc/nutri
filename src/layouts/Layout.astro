@@ -24,6 +24,7 @@ interface Props {
   type?: 'website' | 'article';
   schema?: Record<string, unknown>[];
   alternates?: boolean;
+  noindex?: boolean;
 }
 
 const { 
@@ -34,7 +35,8 @@ const {
   keywords = 'nutrition, dietitian, health, wellness, diet',
   type = 'website',
   schema = [],
-  alternates = true
+  alternates = true,
+  noindex = false
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -70,7 +72,7 @@ const enAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), site)
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="author" content="Alexandra" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="generator" content={Astro.generator} />
     
     <!-- Canonical URL -->

@@ -8,6 +8,10 @@ export default defineConfig({
   site: 'https://www.alexandranutri.com',
   output: 'static',
   viewTransitions: true,
+  redirects: {
+    '/seguimiento': '/booking#seguimiento',
+    '/en/seguimiento': '/en/booking#seguimiento',
+  },
   i18n: {
     defaultLocale: 'es',
     locales: ['en', 'es'],
@@ -16,7 +20,7 @@ export default defineConfig({
     }
   },
   integrations: [tailwind(), compress(), sitemap({
-    filter: (page) => !/\/404\/?$/.test(page),
+    filter: (page) => !/\/(404|seguimiento)\/?$/.test(page),
     i18n: {
       defaultLocale: 'es',
       locales: {

@@ -177,10 +177,19 @@ const isHome = here === (homePath.replace(/\/$/, '') || '/');
 <style>
   /* Phones and tablets: cream translucent bar with rounded bottom corners, always at the top; the menu is a floating cream card */
   @media (max-width: 1023px) {
+    /* The glass lives on a pseudo-element that also reaches far above the bar: on iPhones, where Safari
+       lets the page show behind its own top bar, the bar then keeps covering the very top of the screen. */
     .site-header {
+      background: transparent;
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      border-bottom: 0;
+    }
+    .site-header::before {
+      content: ''; position: absolute; z-index: -1; top: -200px; left: 0; right: 0; bottom: 0;
       background: rgba(255, 255, 255, 0.75);
       -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-      border-bottom: 0; border-radius: 0 0 1.6rem 1.6rem;
+      border-radius: 0 0 1.6rem 1.6rem;
+      pointer-events: none;
     }
   }
   .mobile-panel {

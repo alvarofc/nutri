@@ -4,9 +4,10 @@ import { getLocalizedPath, useTranslations } from '../../i18n/ui';
 interface Props {
   scheduleUrl: string;
   lang: 'en' | 'es';
+  iframeTitle?: string;
 }
 
-const { scheduleUrl, lang } = Astro.props;
+const { scheduleUrl, lang, iframeTitle } = Astro.props;
 const t = useTranslations(lang);
 
 let src: string | null = null;
@@ -28,7 +29,7 @@ if (scheduleUrl) {
         </p>
         <iframe
           src={src}
-          title={t('booking.iframe.title')}
+          title={iframeTitle ?? t('booking.iframe.title')}
           onload="this.previousElementSibling?.remove()"
           class="relative block h-[1300px] w-full border-0 sm:h-[980px]"
         />

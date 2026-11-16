@@ -1,13 +1,13 @@
 ---
 import { Lock } from 'lucide-astro';
-import { INITIAL_ASSESSMENT_PRICE } from '../../config/booking';
+import { BONO_PAYMENT_URL, INITIAL_ASSESSMENT_PRICE } from '../../config/booking';
 import { getLangFromUrl, useTranslations } from '../../i18n/ui';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const en = lang === 'en';
 
-// Only the initial assessment is bookable from the site; the rest are booked
-// through private links sent after the first consultation.
+// The initial assessment and single follow-ups are bookable from the site; the plan session
+// and the bundle are sent privately.
 const groups = [
   {
     kicker: en ? 'First consultation' : 'Consulta inicial',
@@ -22,24 +22,29 @@ const groups = [
       {
         title: en ? 'Your personalised plan session' : 'Sesión de entrega del plan personalizado',
         price: '70 €',
-        lines: [en ? '60-minute consultation' : 'Consulta de 60 minutos'],
+        lines: [
+          en ? '60-minute consultation' : 'Consulta de 60 minutos',
+          en ? 'Booked during your consultation, after your initial assessment' : 'Se agenda en consulta, después de tu valoración inicial',
+        ],
       },
     ],
   },
   {
     kicker: en ? 'Follow-up sessions' : 'Consulta de revisión',
     heading: en ? 'I’m already a patient' : 'Ya soy paciente',
-    private: true,
+    note: true,
     items: [
       {
         title: en ? 'Follow-up session' : 'Sesión de seguimiento',
         price: '65 €',
         lines: [en ? '45-minute consultation' : 'Consulta de 45 minutos'],
+        followup: true,
       },
       {
         title: en ? 'Bundle of 4 follow-ups' : 'Bono de 4 seguimientos',
         price: '240 €',
         lines: en ? ['4 sessions of 45 minutes', '€60 per session'] : ['4 consultas de 45 minutos', '60 € por consulta'],
+        bono: true,
       },
     ],
   },
@@ -73,11 +78,17 @@ const groups = [
               {item.bookable && (
                 <a href="#reserva" class="pill">{t('pricing.action.book')}</a>
               )}
+              {item.bono && BONO_PAYMENT_URL && (
+                <a href={BONO_PAYMENT_URL} target="_blank" rel="noopener noreferrer" class="pill">{t('pricing.action.bono')}</a>
+              )}
+              {item.followup && (
+                <a href="#seguimiento" class="pill">{t('pricing.action.followup')}</a>
+              )}
             </li>
           ))}
         </ul>
 
-        {group.private && (
+        {group.note && (
           <p class="private">
             <Lock class="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
             {t('pricing.private')}
@@ -106,7 +117,7 @@ const groups = [
   /* Every row is as tall as the one with the button, so both cards come out identical */
   .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1.2rem; padding: 1.6rem 1.8rem; min-height: 11.5rem; }
   .item + .item { border-top: 1px solid rgba(43, 35, 38, 0.13); }
-  .item-title { font-family: 'Montserrat', sans-serif; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.5; color: #2b2326; }
+  .item-title { font-family: 'Montserrat', sans-serif !important; font-size: 1.05rem; font-weight: 600 !important; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.45; color: #2b2326; }
   .item-lines { margin-top: 0.3rem; }
   .item-lines p { font-size: 0.9rem; font-style: italic; color: #6b5f63; line-height: 1.5; }
   .price { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 1.55rem; letter-spacing: 0.02em; color: #2b2326; white-space: nowrap; }

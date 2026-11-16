@@ -1,6 +1,6 @@
 ---
 import GoogleBookingEmbed from './GoogleBookingEmbed.astro';
-import { INITIAL_ASSESSMENT_PRICE, INITIAL_ASSESSMENT_SCHEDULE_URL } from '../../config/booking';
+import { BONO_PAYMENT_URL, BONO_PRICE, FOLLOW_UP_PRICE, FOLLOW_UP_SCHEDULE_URL, INITIAL_ASSESSMENT_PRICE, INITIAL_ASSESSMENT_SCHEDULE_URL } from '../../config/booking';
 import { getLangFromUrl, useTranslations } from '../../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
@@ -8,37 +8,80 @@ const t = useTranslations(lang);
 const en = lang === 'en';
 
 const nextSteps = [t('booking.next.0'), t('booking.next.1'), t('booking.next.2')];
+const followNotices = [t('followup.notice.0'), t('followup.notice.1'), t('followup.notice.2')];
 const policy = [t('booking.policy.0'), t('booking.policy.1'), t('booking.policy.2')];
 ---
 
-<section id="reserva" class="relative scroll-mt-[var(--hdr,88px)] overflow-hidden bg-brand-cream py-14 sm:py-20">
+<section
+  id="reserva"
+  class="relative scroll-mt-[var(--hdr,88px)] overflow-hidden bg-brand-cream py-14 sm:py-20"
+  x-data="{ tab: location.hash === '#seguimiento' ? 'followup' : 'initial' }"
+  @hashchange.window="tab = location.hash === '#seguimiento' ? 'followup' : 'initial'"
+  @booking-tab.window="tab = $event.detail"
+>
+  <span id="seguimiento" class="absolute top-0 scroll-mt-[var(--hdr,88px)]" aria-hidden="true"></span>
   <div class="mx-auto grid max-w-2xl gap-10 px-4 sm:px-6 lg:max-w-7xl lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8 lg:px-8">
     <!-- Intro + the session being booked -->
     <header class="flex flex-col gap-5 lg:col-span-5">
-      <span class="eyebrow">{t('booking.label')}</span>
-      <h1 class="font-serif text-4xl font-light leading-[1.05] tracking-tight text-[#2b2326] sm:text-5xl">
-        {t('booking.title')}
-      </h1>
-      <p class="text-base leading-relaxed text-[#4a3a40] sm:text-lg">{t('booking.subtitle')}</p>
+      <!-- Switch between the first consultation and follow-ups -->
+      <div role="tablist" class="inline-flex self-start rounded-full border border-[#79264D]/15 bg-white p-1 font-sans text-sm shadow-sm">
+        <button
+          type="button" role="tab" :aria-selected="tab === 'initial'"
+          @click="tab = 'initial'; history.replaceState(null, '', location.pathname + location.search)"
+          :class="tab === 'initial' ? 'bg-[#79264D] text-white' : 'text-[#79264D] hover:bg-[#79264D]/5'"
+          class="rounded-full px-5 py-2 font-medium transition"
+        >{t('booking.tab.initial')}</button>
+        <button
+          type="button" role="tab" :aria-selected="tab === 'followup'"
+          @click="tab = 'followup'; history.replaceState(null, '', '#seguimiento')"
+          :class="tab === 'followup' ? 'bg-[#79264D] text-white' : 'text-[#79264D] hover:bg-[#79264D]/5'"
+          class="rounded-full px-5 py-2 font-medium transition"
+        >{t('booking.tab.followup')}</button>
+      </div>
 
-      <!-- Same card as in "Pide cita" -->
-      <div class="price-card mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 rounded-[1.4rem] px-7 py-6 sm:px-8">
-        <div>
-          <h2 class="font-sans text-sm font-semibold uppercase leading-snug tracking-[0.1em] text-[#2b2326]">{t('pricing.assessment.title')}</h2>
-          <p class="mt-1 font-sans text-[0.9rem] italic text-[#6b5f63]">{en ? '75-minute consultation' : 'Consulta de 75 minutos'}</p>
+      <div x-show="tab === 'initial'" class="flex flex-col gap-5">
+        <span class="eyebrow">{t('booking.label')}</span>
+        <h1 class="font-serif text-4xl font-light leading-[1.05] tracking-tight text-[#2b2326] sm:text-5xl">
+          {t('booking.title')}
+        </h1>
+        <p class="text-base leading-relaxed text-[#4a3a40] sm:text-lg">{t('booking.subtitle')}</p>
+
+        <!-- Same card as in "Pide cita" -->
+        <div class="price-card mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 rounded-[1.4rem] px-7 py-6 sm:px-8">
+          <div>
+            <h2 class="font-sans text-sm font-semibold uppercase leading-snug tracking-[0.1em] text-[#2b2326]">{t('pricing.assessment.title')}</h2>
+            <p class="mt-1 font-sans text-[0.9rem] italic text-[#6b5f63]">{en ? '75-minute consultation' : 'Consulta de 75 minutos'}</p>
+          </div>
+          <p class="font-sans text-[1.55rem] font-medium tracking-[0.02em] text-[#2b2326]">{en ? INITIAL_ASSESSMENT_PRICE.replace(/^(\d+) €$/, '€$1') : INITIAL_ASSESSMENT_PRICE}</p>
         </div>
-        <p class="font-sans text-[1.55rem] font-medium tracking-[0.02em] text-[#2b2326]">{en ? INITIAL_ASSESSMENT_PRICE.replace(/^(\d+) €$/, '€$1') : INITIAL_ASSESSMENT_PRICE}</p>
+      </div>
+
+      <div x-show="tab === 'followup'" x-cloak class="flex flex-col gap-5">
+        <span class="eyebrow">{t('followup.label')}</span>
+        <h2 class="font-serif text-4xl font-light leading-[1.05] tracking-tight text-[#2b2326] sm:text-5xl">
+          {t('followup.title')}
+        </h2>
+        <p class="text-base leading-relaxed text-[#4a3a40] sm:text-lg">{t('followup.subtitle')}</p>
+
+        <div class="price-card mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 rounded-[1.4rem] px-7 py-6 sm:px-8">
+          <div>
+            <h3 class="font-sans text-sm font-semibold uppercase leading-snug tracking-[0.1em] text-[#2b2326]">{t('followup.card.title')}</h3>
+            <p class="mt-1 font-sans text-[0.9rem] italic text-[#6b5f63]">{t('followup.card.duration')}</p>
+          </div>
+          <p class="font-sans text-[1.55rem] font-medium tracking-[0.02em] text-[#2b2326]">{en ? FOLLOW_UP_PRICE.replace(/^(\d+) €$/, '€$1') : FOLLOW_UP_PRICE}</p>
+        </div>
       </div>
     </header>
 
     <!-- Calendar -->
     <div class="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-      <GoogleBookingEmbed scheduleUrl={INITIAL_ASSESSMENT_SCHEDULE_URL} lang={lang} />
+      <div x-show="tab === 'initial'"><GoogleBookingEmbed scheduleUrl={INITIAL_ASSESSMENT_SCHEDULE_URL} lang={lang} /></div>
+      <div x-show="tab === 'followup'" x-cloak><GoogleBookingEmbed scheduleUrl={FOLLOW_UP_SCHEDULE_URL} lang={lang} iframeTitle={t('followup.iframe.title')} /></div>
     </div>
 
     <!-- Details -->
     <div class="flex flex-col gap-8 lg:col-span-5">
-      <div class="rounded-[1.4rem] border border-[#79264D]/10 bg-white p-6 shadow-sm sm:p-7">
+      <div x-show="tab === 'initial'" class="rounded-[1.4rem] border border-[#79264D]/10 bg-white p-6 shadow-sm sm:p-7">
         <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#79264D]">{t('booking.next.title')}</h2>
         <ol role="list" class="mt-5 space-y-4">
           {nextSteps.map((step, i) => (
@@ -52,6 +95,25 @@ const policy = [t('booking.policy.0'), t('booking.policy.1'), t('booking.policy.
         </ol>
       </div>
 
+      <div x-show="tab === 'followup'" x-cloak class="rounded-[1.4rem] border border-[#79264D]/10 bg-white p-6 shadow-sm sm:p-7">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#79264D]">{t('followup.notice.title')}</h2>
+        <ul role="list" class="mt-4 space-y-3 font-sans text-[15px] leading-relaxed text-[#3a3a3a]">
+          {followNotices.map((item) => (
+            <li class="flex gap-3"><span class="mt-[0.6em] h-1 w-1 flex-none rounded-full bg-[#79264D]"></span><span>{item}</span></li>
+          ))}
+        </ul>
+        {BONO_PAYMENT_URL && (
+          <a
+            href={BONO_PAYMENT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center justify-center rounded-full bg-[#79264D] px-6 py-2.5 font-sans text-sm font-medium text-white transition hover:bg-[#4A1D33]"
+          >
+            {t('followup.bono')} · {en ? BONO_PRICE.replace(/^(\d+) €$/, '€$1') : BONO_PRICE}
+          </a>
+        )}
+      </div>
+
       <div class="px-1">
         <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#79264D]">{t('booking.policy.title')}</h2>
         <ul role="list" class="mt-4 space-y-3 font-sans text-sm leading-relaxed text-[#4a3a40]">
@@ -62,11 +124,32 @@ const policy = [t('booking.policy.0'), t('booking.policy.1'), t('booking.policy.
       </div>
 
       <p class="rounded-2xl bg-[#EBDDD6]/60 px-5 py-4 font-sans text-sm leading-relaxed text-[#3a3a3a] shadow-sm">
-        {t('booking.patients')}
+        <span x-show="tab === 'initial'">
+          {t('booking.patients')}
+          <button type="button" @click="tab = 'followup'; history.replaceState(null, '', '#seguimiento'); $root.scrollIntoView({ behavior: 'smooth' })" class="font-medium text-[#79264D] underline underline-offset-4 hover:opacity-80">{t('booking.patients.cta')}</button>
+        </span>
+        <span x-show="tab === 'followup'" x-cloak>
+          {t('followup.firsttime.text')}
+          <button type="button" @click="tab = 'initial'; history.replaceState(null, '', location.pathname + location.search); $root.scrollIntoView({ behavior: 'smooth' })" class="font-medium text-[#79264D] underline underline-offset-4 hover:opacity-80">{t('followup.firsttime')}</button>
+        </span>
       </p>
     </div>
   </div>
 </section>
+
+<script>
+  // "Agenda tu valoración / seguimiento" buttons above switch the tab and scroll to the calendar
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href="#seguimiento"], a[href="#reserva"]');
+    const section = document.getElementById('reserva');
+    if (!link || !section) return;
+    e.preventDefault();
+    const followup = link.getAttribute('href') === '#seguimiento';
+    window.dispatchEvent(new CustomEvent('booking-tab', { detail: followup ? 'followup' : 'initial' }));
+    history.replaceState(null, '', followup ? '#seguimiento' : location.pathname + location.search);
+    section.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
 
 <style>
   .price-card {

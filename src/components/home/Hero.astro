@@ -30,14 +30,14 @@ const socials = [
     <div class="grid grid-cols-1 gap-x-16 gap-y-0 pt-10 pb-8 lg:grid-cols-[calc(8.3*clamp(2.25rem,4.4vw,3.25rem))_minmax(0,27rem)] lg:justify-start lg:grid-rows-[auto_auto_1fr] lg:pt-14 lg:pb-14">
 
       <!-- Row 1: name -->
-      <div class="order-2 mt-6 lg:order-none lg:col-start-1 lg:row-start-1 lg:mt-0">
+      <div class="hero-name order-2 mt-6 lg:order-none lg:col-start-1 lg:row-start-1 lg:mt-0">
         <h1 class="text-[#2E2367] leading-[1.05]" style="font-size: clamp(2.25rem, 4.4vw, 3.25rem);">
           {lang === 'es' ? '¡Hola! Soy Alexandra.' : "Hi! I'm Alexandra."}
         </h1>
       </div>
 
       <!-- Row 2: title + specialty, as wide as the name; the thin separator runs under the whole column -->
-      <div class="order-3 mt-4 border-b border-brand-accent/20 pb-6 lg:order-none lg:col-start-1 lg:row-start-2 lg:w-[calc(8.3*clamp(2.25rem,4.4vw,3.25rem))]">
+      <div data-hero-more class="hero-more order-3 mt-4 border-b border-brand-accent/20 pb-6 lg:order-none lg:col-start-1 lg:row-start-2 lg:w-[calc(8.3*clamp(2.25rem,4.4vw,3.25rem))]">
         <div class="[container-type:inline-size] lg:w-[calc(8.3*clamp(2.25rem,4.4vw,3.25rem))]">
           <p class="hero-spec text-brand-accent" style="font-family: 'Montserrat', sans-serif; font-style: normal; font-weight: 500; text-transform: uppercase; text-align: justify; text-align-last: justify;">{lang === 'es'
               ? 'Dietista-nutricionista integrativa, especializada en salud hormonal y relación con la comida.'
@@ -46,7 +46,7 @@ const socials = [
       </div>
 
       <!-- Row 3: intro text and buttons -->
-      <div class="order-4 mt-6 flex flex-col justify-between lg:order-none lg:col-start-1 lg:row-start-3">
+      <div data-hero-more class="hero-more order-4 mt-6 flex flex-col justify-between lg:order-none lg:col-start-1 lg:row-start-3">
         <div class="space-y-4">
           {t('home.subtitle').split('\n\n').slice(1).map((paragraph, i, all) => (
             i === all.length - 1 ? (
@@ -149,7 +149,51 @@ const socials = [
   setupScrollLinks();
 </script>
 
+<script>
+  // Phones: the screen opens on the bar, the portrait and the greeting; the rest slides in as you scroll
+  function setupHeroMore() {
+    const items = document.querySelectorAll<HTMLElement>('[data-hero-more]');
+    if (!items.length) return;
+    if (!('IntersectionObserver' in window) || !window.matchMedia('(max-width: 767px)').matches) {
+      items.forEach((el) => el.classList.add('hero-in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          (entry.target as HTMLElement).classList.add('hero-in');
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
+    );
+    items.forEach((el) => io.observe(el));
+  }
+  document.addEventListener('astro:page-load', setupHeroMore);
+  setupHeroMore();
+</script>
+
 <style>
+  /* Phones: the greeting sits under the portrait and the first screen ends right after it */
+  @media (max-width: 767px) {
+    .hero-name {
+      display: flex;
+      align-items: center;
+      min-height: max(4.5rem, calc(100svh - 72px - 4rem - min(28rem, 100vw - 2rem) * 1.152));
+    }
+    :global(html.rv) .hero-more:not(.hero-in) {
+      opacity: 0;
+      translate: 0 28px;
+    }
+    .hero-more {
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), translate 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.rv) .hero-more:not(.hero-in) { opacity: 1; translate: none; }
+    .hero-more { transition: none; }
+  }
   /* Specialty line: as large as fits in two lines; on phones it runs over three */
   .hero-spec {
     font-size: max(0.66rem, 3.67cqw);
