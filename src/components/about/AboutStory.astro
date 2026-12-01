@@ -105,15 +105,7 @@ const cta = es ? 'Reserva tu valoración inicial' : 'Book your initial assessmen
       <div class="about-btns">
         <a href={getLocalizedPath('/', lang) + '#que-te-trae'} class="about-btn">{specialtyBtn}</a>
         <a href={getLocalizedPath('/', lang) + '#como-trabajo'} class="about-btn">{methodBtn}</a>
-      </div>
-
-      <div class="about-cta">
-        <a
-          href={getLocalizedPath('/booking', lang)}
-          class="inline-flex items-center justify-center rounded-full bg-brand-accent px-8 py-3.5 font-sans text-sm font-medium uppercase tracking-[0.14em] text-white transition hover:bg-[#4A1D33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-        >
-          {cta}
-        </a>
+        <a href={getLocalizedPath('/booking', lang)} class="about-btn">{cta}</a>
       </div>
     </article>
   </div>
@@ -138,8 +130,8 @@ const cta = es ? 'Reserva tu valoración inicial' : 'Book your initial assessmen
     margin: 2.75rem 0 1rem;
     font-family: 'Cormorant', serif !important;
     font-weight: 500 !important;
-    font-size: 1.7rem;
-    line-height: 1.15;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    line-height: 1.1;
     color: #79264d;
   }
   .about-list {
@@ -249,21 +241,26 @@ const cta = es ? 'Reserva tu valoración inicial' : 'Book your initial assessmen
     line-height: 1.65;
     color: #6b5f63;
   }
+  /* Three identical boxes side by side (stacked on phones) */
   .about-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 2rem 0 0;
+    display: grid;
+    gap: 1rem;
+    margin: 2.75rem 0 0;
+  }
+  @media (min-width: 640px) {
+    .about-btns { grid-template-columns: repeat(3, 1fr); }
   }
   .about-btn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.8rem 1.4rem;
+    min-height: 5.5rem;
+    padding: 1.1rem 1rem;
     border: 1px solid rgba(121, 38, 77, 0.45);
-    border-radius: 9999px;
+    border-radius: 1rem;
     font-size: 0.8rem;
     font-weight: 500;
+    line-height: 1.45;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-align: center;
@@ -274,8 +271,5 @@ const cta = es ? 'Reserva tu valoración inicial' : 'Book your initial assessmen
   .about-btn:hover {
     background: #79264d;
     color: #fff;
-  }
-  .about-cta {
-    margin-top: 2.75rem;
   }
 </style>

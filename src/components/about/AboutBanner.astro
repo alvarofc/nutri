@@ -4,8 +4,10 @@ import { getLangFromUrl, useTranslations } from '../../i18n/ui';
 interface Props {
   /** Page title as an invisible h1 (used on the About page, where the section title is decorative) */
   srTitle?: string;
+  /** Put the quote under the photo instead of above it */
+  quoteAfterPhoto?: boolean;
 }
-const { srTitle } = Astro.props;
+const { srTitle, quoteAfterPhoto = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
@@ -20,11 +22,13 @@ const t = useTranslations(lang);
         : 'Integrative Dietitian-Nutritionist specialising in hormonal health'}
     </span>
 
+    {!quoteAfterPhoto && (
     <h2 class="text-3xl sm:text-4xl lg:text-[clamp(1.75rem,3.2vw,3rem)] italic leading-[1.15] text-brand-black max-w-4xl mx-auto lg:mx-0 lg:max-w-none lg:w-max lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap">
-      {lang === 'es'
-        ? '“Considero que una buena relación con la comida es clave para ser feliz”'
-        : '“A good relationship with food is key to a happy life”'}
-    </h2>
+        {lang === 'es'
+          ? '“Considero que una buena relación con la comida es clave para ser feliz”'
+          : '“A good relationship with food is key to a happy life”'}
+      </h2>
+      )}
   </div>
 
   <!-- Smaller photo over a tinted band, with the section title set large behind it -->
@@ -50,3 +54,13 @@ const t = useTranslations(lang);
       />
     </div>
   </div>
+
+  {quoteAfterPhoto && (
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 text-center">
+    <h2 class="text-3xl sm:text-4xl lg:text-[clamp(1.75rem,3.2vw,3rem)] italic leading-[1.15] text-brand-black max-w-4xl mx-auto lg:mx-0 lg:max-w-none lg:w-max lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap">
+        {lang === 'es'
+          ? '“Considero que una buena relación con la comida es clave para ser feliz”'
+          : '“A good relationship with food is key to a happy life”'}
+      </h2>
+    </div>
+  )}
