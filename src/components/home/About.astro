@@ -11,11 +11,15 @@ const t = useTranslations(lang);
 
   <!-- Text -->
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 text-center">
-    <div class="mx-auto mb-10 max-w-3xl space-y-5">
-      {t('about.section.description').split('\n\n').map((paragraph) => (
-        <p class="text-brand-gray text-lg leading-relaxed">{paragraph}</p>
+    <p class="mx-auto mb-6 max-w-3xl text-brand-gray text-lg leading-relaxed">{t('about.section.description')}</p>
+    <ul role="list" class="mx-auto mb-10 flex max-w-3xl flex-col items-center gap-1.5 text-brand-gray text-lg">
+      {(lang === 'es'
+        ? ['Colegiada CODINMA n.º MAD01541', 'Formación en microbiota y salud digestiva']
+        : ['Registered member of CODINMA, no. MAD01541', 'Training in microbiota and digestive health']
+      ).map((item) => (
+        <li class="flex items-center gap-2.5"><span class="h-1 w-1 rounded-full bg-brand-accent" aria-hidden="true"></span>{item}</li>
       ))}
-    </div>
+    </ul>
 
     <a
       href={getLocalizedPath('/about', lang)}

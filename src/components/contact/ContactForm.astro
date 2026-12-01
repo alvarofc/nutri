@@ -6,10 +6,13 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const email = t('contact.email.address');
-const subject = lang === 'en' ? 'Enquiry from the website' : 'Consulta desde la web';
-const labels = lang === 'en'
-  ? { name: 'Name', phone: 'Phone', email: 'Email' }
-  : { name: 'Nombre', phone: 'Teléfono', email: 'Email' };
+const en = lang === 'en';
+const msgs = {
+  sending: en ? 'Sending…' : 'Enviando…',
+  ok: en ? 'Thank you! Your message has been sent. I will reply within 24 hours.' : '¡Gracias! Tu mensaje se ha enviado. Te responderé en 24 horas.',
+  fail: en ? 'Sorry, the message could not be sent. Please write to me on WhatsApp or by email.' : 'Lo siento, no se ha podido enviar el mensaje. Escríbeme por WhatsApp o por correo.',
+  subject: en ? 'Enquiry from the website' : 'Consulta desde la web',
+};
 ---
 
 <section class="relative overflow-hidden py-16 sm:py-24" style="background: #EBDDD6;">
@@ -63,8 +66,9 @@ const labels = lang === 'en'
       </div>
 
       <!-- Right side - Form -->
-      <form data-mail-form data-to={email} data-subject={subject} data-l-name={labels.name} data-l-phone={labels.phone} data-l-email={labels.email} class="rounded-[1.6rem] border border-white/80 bg-white/80 p-6 shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)] backdrop-blur-sm sm:p-9">
+      <form data-contact-form data-ok={msgs.ok} data-fail={msgs.fail} data-sending={msgs.sending} data-subject={msgs.subject} class="rounded-[1.6rem] border border-white/80 bg-white/80 p-6 shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)] backdrop-blur-sm sm:p-9">
         <div class="flex flex-col gap-5">
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
           <!-- Full name input -->
           <div>
             <label for="full-name" class="block text-sm font-medium text-brand-black mb-2">
@@ -135,8 +139,11 @@ const labels = lang === 'en'
           >
             <span class="relative z-10">{t('contact.form.submit')}</span>
           </button>
-          <p class="text-center text-xs text-[#6a5860]">
-            {lang === 'en' ? 'This opens your email app with the message ready to send.' : 'Se abrirá tu aplicación de correo con el mensaje listo para enviar.'}
+          <p data-form-status role="status" aria-live="polite" class="hidden rounded-2xl bg-[#f6eae6] px-4 py-3 text-center text-sm text-[#4A1D33]"></p>
+          <p class="text-center text-xs leading-snug text-[#6a5860]">
+            {en
+              ? 'Your details are used only to reply to your message. Sent via Web3Forms.'
+              : 'Tus datos se usan solo para responder a tu mensaje. El envío se realiza a través de Web3Forms.'}
           </p>
         </div>
       </form>
@@ -145,20 +152,50 @@ const labels = lang === 'en'
 </section>
 
 <script>
-  // Static site: no server to receive the form, so it opens the visitor's email app with the message filled in
-  function setupMailForm() {
-    document.querySelectorAll<HTMLFormElement>('form[data-mail-form]').forEach((form) => {
+  // Static site: the form is sent to Web3Forms, which forwards it to Alexandra's email
+  const WEB3FORMS_KEY = '1db87a69-f852-4a41-a973-42d917f3d5ce';
+  function setupContactForm() {
+    document.querySelectorAll<HTMLFormElement>('form[data-contact-form]').forEach((form) => {
       if (form.dataset.bound) return;
       form.dataset.bound = '1';
-      form.addEventListener('submit', (event) => {
+      const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const show = (text: string) => {
+        status.textContent = text;
+        status.classList.remove('hidden');
+      };
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const f = new FormData(form);
-        const d = form.dataset;
-        const body = `${f.get('message')}\n\n${d.lName}: ${f.get('full-name')}\n${d.lPhone}: ${f.get('phone')}\n${d.lEmail}: ${f.get('email')}`;
-        window.location.href = `mailto:${d.to}?subject=${encodeURIComponent(d.subject ?? '')}&body=${encodeURIComponent(body)}`;
+        button.disabled = true;
+        show(form.dataset.sending ?? '');
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: form.dataset.subject,
+              from_name: 'alexandranutri.com',
+              name: f.get('full-name'),
+              email: f.get('email'),
+              phone: f.get('phone'),
+              message: f.get('message'),
+              botcheck: f.get('botcheck') ? true : '',
+            }),
+          });
+          const json = await res.json();
+          if (!json.success) throw new Error(json.message);
+          form.reset();
+          show(form.dataset.ok ?? '');
+        } catch {
+          show(form.dataset.fail ?? '');
+        } finally {
+          button.disabled = false;
+        }
       });
     });
   }
-  document.addEventListener('astro:page-load', setupMailForm);
-  setupMailForm();
+  document.addEventListener('astro:page-load', setupContactForm);
+  setupContactForm();
 </script>

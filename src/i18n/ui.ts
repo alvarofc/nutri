@@ -85,7 +85,7 @@ export const ui = {
     'about.team.member3.name': 'Emily Mitchell',
     'about.team.member3.job': 'Senior Developer',
     'about.section.description':
-      "I'm a registered dietitian-nutritionist (MAD01541) and I see patients online. I work mostly with women who have lived for a long time with something that never quite settles: near-daily bloating, painful periods, off-range blood tests or a tiredness that won't lift. Many have already tried everything.\n\nMy work begins by finding out what is happening in your body and explaining it in plain words. Then we change your habits step by step, at a pace you can keep up, so that eating becomes a pleasure that also looks after you.",
+      "I'm a registered dietitian-nutritionist and I support people online with digestive, hormonal or metabolic problems. My training began in Biomedical Sciences, and it shows in consultations: I look for the cause of your symptoms before suggesting changes, and I explain every recommendation in plain words. I work with flexible guidelines designed for your real life, and in coordination with psychologists when your relationship with food plays a part in what you're going through.",
     'about.section.cta': 'Learn more',
 
     // Contact page
@@ -355,7 +355,7 @@ export const ui = {
     'about.values.respect.description':
       'Trato a cada persona con empatía, comprensión y respeto por sus necesidades, valores y circunstancias únicas.',
     'about.section.description':
-      'Soy dietista-nutricionista colegiada (MAD01541) y paso consulta online. Trabajo sobre todo con mujeres que llevan tiempo con algo que no termina de ir bien: hinchazón casi a diario, reglas que duelen, una analítica alterada o un cansancio que no se va. Muchas ya han probado de todo.\n\nMi trabajo empieza por averiguar qué ocurre en tu cuerpo y explicártelo con palabras claras. Después cambiamos tus hábitos poco a poco, a un ritmo que puedas mantener, para que comer vuelva a ser un placer que también cuide de ti.',
+      'Soy dietista-nutricionista colegiada y acompaño online a personas con problemas digestivos, hormonales o de metabolismo. Mi formación empezó en Ciencias Biomédicas, y eso se nota en consulta: busco la causa de tus síntomas antes de proponer cambios y te explico cada recomendación con palabras claras. Trabajo con pautas flexibles, pensadas para tu vida real, y en coordinación con psicólogas cuando la relación con la comida influye en lo que te pasa.',
     'about.section.cta': 'Saber más',
 
     // Contact page
