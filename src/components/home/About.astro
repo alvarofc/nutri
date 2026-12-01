@@ -1,55 +1,21 @@
 ---
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../i18n/ui';
 
+import AboutBanner from '../about/AboutBanner.astro';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
 <section class="bg-brand-cream pt-16 sm:pt-24 pb-16 sm:pb-24 overflow-hidden">
-  <!-- Message first -->
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-    <span class="block max-w-3xl mx-auto lg:mx-0 lg:max-w-none lg:w-max lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap text-sm sm:text-base font-semibold uppercase tracking-[0.16em] leading-relaxed text-brand-accent mb-8">
-      {lang === 'es'
-        ? 'Dietista-Nutricionista integrativa y especialista en salud hormonal'
-        : 'Integrative Dietitian-Nutritionist specialising in hormonal health'}
-    </span>
-
-    <h2 class="text-3xl sm:text-4xl lg:text-[clamp(1.75rem,3.2vw,3rem)] italic leading-[1.15] text-brand-black max-w-4xl mx-auto lg:mx-0 lg:max-w-none lg:w-max lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap">
-      {lang === 'es'
-        ? '“Considero que una buena relación con la comida es clave para ser feliz”'
-        : '“A good relationship with food is key to a happy life”'}
-    </h2>
-  </div>
-
-  <!-- Smaller photo over a tinted band, with the section title set large behind it -->
-  <div
-    class="relative mt-16 sm:mt-20 pt-[calc(var(--about-title)*0.52)]"
-    style="--about-title: clamp(3.5rem, 11vw, 9rem)"
-  >
-    <div class="absolute inset-x-0 top-0 bottom-[16%] bg-[#E5D3C8] bg-cover" style="background-image: url('/assets/sombras-hojas.jpg'); background-position: 50% 85%;"></div>
-
-    <span
-      aria-hidden="true"
-      class="absolute inset-x-0 top-0 text-center uppercase whitespace-nowrap leading-[0.9] text-[#4A1D33]/15 select-none"
-      style="font-size: var(--about-title); font-family: 'Cormorant', serif; font-weight: 300; letter-spacing: -0.02em"
-    >
-      {t('about.section.title')}
-    </span>
-
-    <div class="relative z-10 mx-auto w-[min(62vw,16.5rem)] aspect-square overflow-hidden rounded-2xl">
-      <img
-        src="/assets/sobre-mi-2.jpg"
-        alt="Alexandra Ivanova"
-        class="w-full h-full object-cover"
-      />
-    </div>
-  </div>
+  <AboutBanner />
 
   <!-- Text -->
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 text-center">
-    <p class="text-brand-gray text-lg leading-relaxed max-w-3xl mx-auto mb-10">
-      {t('about.section.description')}
-    </p>
+    <div class="mx-auto mb-10 max-w-3xl space-y-5">
+      {t('about.section.description').split('\n\n').map((paragraph) => (
+        <p class="text-brand-gray text-lg leading-relaxed">{paragraph}</p>
+      ))}
+    </div>
 
     <a
       href={getLocalizedPath('/about', lang)}

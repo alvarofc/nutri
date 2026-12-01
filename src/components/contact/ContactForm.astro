@@ -5,38 +5,11 @@ import { WHATSAPP_DISPLAY, WHATSAPP_ICON_PATH, whatsappUrl } from '../../config/
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const errors = { username: "", email: "", phone: "" };
-if (Astro.request.method === "POST") {
-  try {
-    const data = await Astro.request.formData();
-    const name = data.get("full-name");
-    const email = data.get("email");
-    const phone = data.get("phone");
-    const password = data.get("password");
-    if (typeof name !== "string" || name.length < 1) {
-      errors.username += t('contact.form.error.name');
-    }
-    if (typeof email !== "string" || !email.includes("@")) {
-      errors.email += t('contact.form.error.email');
-    } 
-    if (typeof phone !== "string" || phone.length < 6) {
-      errors.phone += t('contact.form.error.phone');
-    }
-    const hasErrors = Object.values(errors).some(msg => msg)
-    if (!hasErrors) {
-      const response = await fetch("/api/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, password }),
-      }); 
-      return Astro.redirect("/");
-    }
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message);
-    }
-  }
-}
+const email = t('contact.email.address');
+const subject = lang === 'en' ? 'Enquiry from the website' : 'Consulta desde la web';
+const labels = lang === 'en'
+  ? { name: 'Name', phone: 'Phone', email: 'Email' }
+  : { name: 'Nombre', phone: 'Teléfono', email: 'Email' };
 ---
 
 <section class="relative overflow-hidden py-16 sm:py-24" style="background: #EBDDD6;">
@@ -90,7 +63,7 @@ if (Astro.request.method === "POST") {
       </div>
 
       <!-- Right side - Form -->
-      <form action="register" method="POST" class="rounded-[1.6rem] border border-white/80 bg-white/80 p-6 shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)] backdrop-blur-sm sm:p-9">
+      <form data-mail-form data-to={email} data-subject={subject} data-l-name={labels.name} data-l-phone={labels.phone} data-l-email={labels.email} class="rounded-[1.6rem] border border-white/80 bg-white/80 p-6 shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)] backdrop-blur-sm sm:p-9">
         <div class="flex flex-col gap-5">
           <!-- Full name input -->
           <div>
@@ -106,7 +79,6 @@ if (Astro.request.method === "POST") {
               placeholder={t('contact.form.name')}
               required
             />
-            {errors.username && <p class="mt-1 text-sm text-brand-rose">{errors.username}</p>}
           </div>
 
           <!-- Email input -->
@@ -163,8 +135,30 @@ if (Astro.request.method === "POST") {
           >
             <span class="relative z-10">{t('contact.form.submit')}</span>
           </button>
+          <p class="text-center text-xs text-[#6a5860]">
+            {lang === 'en' ? 'This opens your email app with the message ready to send.' : 'Se abrirá tu aplicación de correo con el mensaje listo para enviar.'}
+          </p>
         </div>
       </form>
     </div>
   </div>
 </section>
+
+<script>
+  // Static site: no server to receive the form, so it opens the visitor's email app with the message filled in
+  function setupMailForm() {
+    document.querySelectorAll<HTMLFormElement>('form[data-mail-form]').forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const f = new FormData(form);
+        const d = form.dataset;
+        const body = `${f.get('message')}\n\n${d.lName}: ${f.get('full-name')}\n${d.lPhone}: ${f.get('phone')}\n${d.lEmail}: ${f.get('email')}`;
+        window.location.href = `mailto:${d.to}?subject=${encodeURIComponent(d.subject ?? '')}&body=${encodeURIComponent(body)}`;
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', setupMailForm);
+  setupMailForm();
+</script>

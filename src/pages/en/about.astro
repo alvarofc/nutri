@@ -1,8 +1,7 @@
 ---
-import Heading from '../../components/about/Heading.astro';
-import Quote from '../../components/about/Quote.astro';
+import AboutBanner from '../../components/about/AboutBanner.astro';
+import AboutStory from '../../components/about/AboutStory.astro';
 import Team from '../../components/about/Team.astro';
-import Values from '../../components/about/Values.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/ui';
 
@@ -11,11 +10,12 @@ const t = useTranslations(lang);
 ---
 
 <Layout
-  description={t('about.subtitle')}
-  title={`${t('about.title')} · Alexandra`}
+  description={t('about.page.description')}
+  title={t('about.page.title')}
 >
-  <Heading />
-  <Quote />
-  <Values />
+  <section class="bg-brand-cream pt-16 sm:pt-24 overflow-hidden">
+    <AboutBanner srTitle={t('about.page.title')} />
+  </section>
+  <AboutStory />
  <!--  <Team /> -->
 </Layout>

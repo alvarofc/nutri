@@ -1,0 +1,52 @@
+---
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+
+interface Props {
+  /** Page title as an invisible h1 (used on the About page, where the section title is decorative) */
+  srTitle?: string;
+}
+const { srTitle } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<!-- Shared by the homepage About section and the About page: eyebrow, quote, and the photo over the tinted band -->
+  {srTitle && <h1 class="sr-only">{srTitle}</h1>}
+  <!-- Message first -->
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+    <span class="block max-w-3xl mx-auto lg:mx-0 lg:max-w-none lg:w-max lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap text-sm sm:text-base font-semibold uppercase tracking-[0.16em] leading-relaxed text-brand-accent mb-8">
+      {lang === 'es'
+        ? 'Dietista-Nutricionista integrativa y especialista en salud hormonal'
+        : 'Integrative Dietitian-Nutritionist specialising in hormonal health'}
+    </span>
+
+    <h2 class="text-3xl sm:text-4xl lg:text-[clamp(1.75rem,3.2vw,3rem)] italic leading-[1.15] text-brand-black max-w-4xl mx-auto lg:mx-0 lg:max-w-none lg:w-max lg:relative lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap">
+      {lang === 'es'
+        ? '“Considero que una buena relación con la comida es clave para ser feliz”'
+        : '“A good relationship with food is key to a happy life”'}
+    </h2>
+  </div>
+
+  <!-- Smaller photo over a tinted band, with the section title set large behind it -->
+  <div
+    class="relative mt-16 sm:mt-20 pt-[calc(var(--about-title)*0.52)]"
+    style="--about-title: clamp(3.5rem, 11vw, 9rem)"
+  >
+    <div class="absolute inset-x-0 top-0 bottom-[16%] bg-[#E5D3C8] bg-cover" style="background-image: url('/assets/sombras-hojas.jpg'); background-position: 50% 85%;"></div>
+
+    <span
+      aria-hidden="true"
+      class="absolute inset-x-0 top-0 text-center uppercase whitespace-nowrap leading-[0.9] text-[#4A1D33]/15 select-none"
+      style="font-size: var(--about-title); font-family: 'Cormorant', serif; font-weight: 300; letter-spacing: -0.02em"
+    >
+      {t('about.section.title')}
+    </span>
+
+    <div class="relative z-10 mx-auto w-[min(62vw,16.5rem)] aspect-square overflow-hidden rounded-2xl">
+      <img
+        src="/assets/sobre-mi-2.jpg"
+        alt="Alexandra Ivanova"
+        class="w-full h-full object-cover"
+      />
+    </div>
+  </div>

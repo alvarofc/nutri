@@ -1,0 +1,285 @@
+---
+import { getLangFromUrl, getLocalizedPath } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+
+const intro = es
+  ? [
+      'Soy dietista-nutricionista y paso consulta online. Trabajo sobre todo con mujeres que llevan tiempo con algo que no termina de ir bien: la tripa hinchada casi a diario, reglas que duelen, una analítica que sale alterada o un cansancio que no se va. Muchas ya han probado de todo, han quitado alimentos por su cuenta y siguen sin saber qué les pasa.',
+      'Mi trabajo empieza por ahí: averiguar qué está ocurriendo en tu cuerpo y explicártelo con palabras claras. Después cambiamos tus hábitos poco a poco, a un ritmo que puedas mantener.',
+      'Sé que elegir a quién confiar tu salud no es fácil. En redes todo el mundo da consejos de nutrición, cada uno dice una cosa y cuesta saber quién tiene formación de verdad. Por eso aquí te cuento quién soy, qué he estudiado y cómo trabajo, para que decidas con calma.',
+    ]
+  : [
+      "I'm a dietitian-nutritionist and I see patients online. Most of the people I work with are women who have lived for a long time with something that never quite settles: a bloated belly almost every day, painful periods, blood test results that come back off-range, or a tiredness that won't lift. Many have already tried everything, cut out foods on their own, and still don't know what is going on.",
+      'That is where my work begins: finding out what is happening in your body and explaining it in plain words. Then we change your habits step by step, at a pace you can keep up.',
+      "I know that choosing who to trust with your health isn't easy. On social media everyone gives nutrition advice, everyone says something different, and it's hard to tell who is properly trained. That is why I'm telling you here who I am, what I have studied and how I work, so you can decide in your own time.",
+    ];
+
+const specialtyBtn = es ? 'Descubre en qué me especializo' : 'Find out what I specialise in';
+const methodBtn = es ? 'Descubre cómo te acompaño en consulta' : 'Find out how I support you in consultations';
+
+const whyTitle = es ? 'Mi trayectoria y mi enfoque' : 'My background and approach';
+const why = es
+  ? [
+      'Empecé el Grado de Ciencias Biomédicas en la Universidad Autónoma de Barcelona porque quería entender al detalle cómo funciona el cuerpo. Durante ese periodo vi una y otra vez que el estilo de vida, y sobre todo la alimentación, pesa mucho en por qué enfermamos. Pero aquella carrera me llevaba al laboratorio y yo quería tratar de forma directa con pacientes, así que comencé a estudiar Nutrición Humana y Dietética.',
+      'De esa etapa me quedó la costumbre de preguntar por qué hasta llegar al fondo. En consulta la aplico a tus síntomas: buscamos la causa en lugar de ir poniendo parches. Cada pauta que te doy, sea un cambio en tu alimentación o un complemento alimenticio, te la explico, para que sepas qué hace y por qué la necesitas.',
+      'En la práctica también he aprendido que comer va mucho más allá de los nutrientes. Desde que somos bebés, comer está unido al cuidado y a la compañía, y por eso lo que comemos depende tanto de cómo estamos por dentro como de lo que pasa a nuestro alrededor. Para que la alimentación sea saludable tiene que ser flexible y que el disfrute siempre esté presente. Te enseño una forma de comer en la que la alimentación, lejos de ser una carga, sea un placer que también cuide de ti.',
+    ]
+  : [
+      'I started a degree in Biomedical Sciences at the Autonomous University of Barcelona because I wanted to understand exactly how the body works. During those years I kept seeing how much lifestyle, and above all food, matters in why we fall ill. But that degree was taking me towards the laboratory, and I wanted to work directly with patients, so I began studying Human Nutrition and Dietetics.',
+      'What stayed with me from that time is the habit of asking why until I reach the root. In consultations I apply it to your symptoms: we look for the cause instead of putting on plasters. Every recommendation I give you, whether a change in your diet or a food supplement, I explain, so you know what it does and why you need it.',
+      'In practice I have also learned that eating goes far beyond nutrients. From the time we are babies, eating is tied to care and company, which is why what we eat depends as much on how we feel inside as on what is going on around us. For eating to be healthy it has to be flexible, with enjoyment always part of it. I teach you a way of eating in which food, far from being a burden, is a pleasure that also looks after you.',
+    ];
+
+const quote = es
+  ? 'Cuando los nutrientes y compuestos bioactivos de los alimentos se combinan de forma adecuada, se convierten en herramientas moleculares capaces de modular la inflamación y los desequilibrios hormonales.'
+  : 'When the nutrients and bioactive compounds in food are combined in the right way, they become molecular tools that can help modulate inflammation and hormonal imbalances.';
+
+const trustTitle = es ? 'Estás en buenas manos' : "You're in good hands";
+const trust = es
+  ? [
+      ['Colegiada', 'Soy dietista-nutricionista colegiada con el n.º MAD01541. Es una profesión sanitaria regulada.'],
+      ['Actualizada', 'Trabajo con la evidencia científica y las guías clínicas vigentes, y sigo formándome en cursos y congresos.'],
+      ['En equipo', 'Formo parte de Terapideum, un centro de psicología. Cuando el estrés o la relación con la comida influyen en lo que te pasa, trabajo de la mano con psicólogas.'],
+    ]
+  : [
+      ['Registered', "I'm a registered dietitian-nutritionist, member no. MAD01541. It is a regulated healthcare profession."],
+      ['Up to date', 'I work with current scientific evidence and clinical guidelines, and I keep training through courses and conferences.'],
+      ['Part of a team', "I'm part of Terapideum, a psychology centre. When stress or your relationship with food plays a part in what you're going through, I work hand in hand with psychologists."],
+    ];
+
+const workIntro = es
+  ? [
+      'Considero que cuando uno comprende lo que ocurre en su cuerpo, adquiere el compromiso y la seguridad necesarios para hacer los cambios que contribuirán a mejorar su salud. Por eso combino el trato humano con el rigor científico para aplicar la ciencia de la nutrición a la práctica clínica.',
+      'Mi compromiso es que cada persona que acompaño se sienta escuchada, comprendida y motivada.',
+    ]
+  : [
+      'I believe that when people understand what is happening in their body, they gain the commitment and confidence they need to make the changes that improve their health. That is why I combine a human approach with scientific rigour, applying nutrition science to clinical practice.',
+      'My commitment is that everyone I support feels heard, understood and motivated.',
+    ];
+const trainTitle = es ? 'Formación' : 'Training';
+const training = es
+  ? [
+      'Graduada por la Universidad Europea de Madrid en Nutrición Humana y Dietética',
+      'Miembro del Colegio Profesional de Dietistas-Nutricionistas de Madrid (CODINMA), n.º MAD01541',
+      'Curso en Microbiota y Salud Digestiva',
+    ]
+  : [
+      'Graduate in Human Nutrition and Dietetics from the Universidad Europea de Madrid',
+      'Member of the Professional Association of Dietitian-Nutritionists of Madrid (CODINMA), no. MAD01541',
+      'Course in Microbiota and Digestive Health',
+    ];
+const cta = es ? 'Reserva tu valoración inicial' : 'Book your initial assessment';
+---
+
+<!-- One continuous reading column: no separate bands, small subheadings, no extra photos -->
+<section class="bg-brand-cream py-14 sm:py-20">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <article class="about-flow">
+      {intro.map((p) => <p>{p}</p>)}
+
+      <div class="about-btns">
+        <a href={getLocalizedPath('/', lang) + '#que-te-trae'} class="about-btn">{specialtyBtn}</a>
+        <a href={getLocalizedPath('/', lang) + '#como-trabajo'} class="about-btn">{methodBtn}</a>
+      </div>
+
+      <h2>{whyTitle}</h2>
+      {
+        [...why, ...workIntro].map((p, i) => (
+          <>
+            <p>{p}</p>
+            {i === 1 && <blockquote class="about-quote">“{quote}”</blockquote>}
+          </>
+        ))
+      }
+
+      <h2>{trustTitle}</h2>
+      <div class="about-cards">
+        {
+          trust.map(([label, text]) => (
+            <div class="about-card">
+              <h3>{label}</h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <h2>{trainTitle}</h2>
+      <ul role="list" class="about-list">
+        {training.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="about-cta">
+        <a
+          href={getLocalizedPath('/booking', lang)}
+          class="inline-flex items-center justify-center rounded-full bg-brand-accent px-8 py-3.5 font-sans text-sm font-medium uppercase tracking-[0.14em] text-white transition hover:bg-[#4A1D33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+        >
+          {cta}
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .about-flow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #3f3f3f;
+  }
+  .about-flow p {
+    margin: 0 0 1.25rem;
+    text-align: justify;
+    hyphens: none;
+    text-wrap: pretty;
+  }
+  /* Small subheadings, same burgundy as the service areas */
+  .about-flow h2 {
+    margin: 2.75rem 0 1rem;
+    font-family: 'Cormorant', serif !important;
+    font-weight: 500 !important;
+    font-size: 1.7rem;
+    line-height: 1.15;
+    color: #79264d;
+  }
+  .about-list {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+  .about-list li {
+    position: relative;
+    padding: 0.55rem 0 0.55rem 1.1rem;
+    text-align: left;
+    hyphens: none;
+  }
+  .about-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.35em;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #79264d;
+  }
+  .about-list strong {
+    font-weight: 600;
+    color: #2b2326;
+  }
+  .about-steps {
+    counter-reset: step;
+  }
+  .about-steps li {
+    counter-increment: step;
+    padding-left: 1.9rem;
+  }
+  .about-steps li::before {
+    content: counter(step) '.';
+    top: 0.55rem;
+    width: auto;
+    height: auto;
+    background: none;
+    font-family: 'Cormorant', serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: #79264d;
+  }
+  .about-len {
+    color: #6b5f63;
+  }
+  .about-close {
+    margin-top: 1.5rem !important;
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.35;
+    text-align: left !important;
+    color: #79264d;
+  }
+  .about-quote {
+    margin: 2rem 0 2.25rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: 1rem;
+    background: #ebddd6;
+    text-align: center;
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.55rem;
+    line-height: 1.3;
+    color: #79264d;
+  }
+  .about-cards {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .about-cards { grid-template-columns: repeat(3, 1fr); }
+  }
+  .about-card {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(43, 35, 38, 0.06);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  /* Same hover as the old "Mis valores" cards: lift, bigger shadow, burgundy title */
+  .about-card:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  }
+  .about-card:hover h3 {
+    color: #79264d;
+  }
+  .about-card h3 {
+    margin: 0 0 0.6rem;
+    font-family: 'Cormorant', serif !important;
+    font-weight: 500 !important;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: #2b2326;
+    transition: color 0.3s;
+  }
+  .about-flow .about-card p {
+    margin: 0;
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #6b5f63;
+  }
+  .about-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+  }
+  .about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.4rem;
+    border: 1px solid rgba(121, 38, 77, 0.45);
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #79264d;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+  }
+  .about-btn:hover {
+    background: #79264d;
+    color: #fff;
+  }
+  .about-cta {
+    margin-top: 2.75rem;
+  }
+</style>

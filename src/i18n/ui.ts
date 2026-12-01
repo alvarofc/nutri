@@ -54,8 +54,8 @@ export const ui = {
     'about.title': 'About me',
     'about.subtitle': 'Find information about my story, values, goals and more.',
     'about.section.title': 'About me',
-    'about.heading.title': 'About Alexandra',
-    'about.heading.subtitle': 'Passionate about your health and your results.',
+    'about.heading.title': "Hi, I'm Alexandra",
+    'about.heading.subtitle': "Understand what's happening in your body. And feel at ease with food again.",
     'about.mission.title': 'My mission',
     'about.mission.paragraph1':
       'From a very young age, I knew that my passion was helping people through health. That is why I worked hard to achieve academic excellence and thus be able to access a career that would allow me to fulfill my dream. After high school, where I obtained the best average in my center and honors, I began my degree in Biomedical Sciences at the Autonomous University of Barcelona.',
@@ -85,7 +85,7 @@ export const ui = {
     'about.team.member3.name': 'Emily Mitchell',
     'about.team.member3.job': 'Senior Developer',
     'about.section.description':
-      'As a dietitian-nutritionist, I give every patient my full attention, so that each person I work with feels heard, understood and motivated. Through a thorough health history, I identify the root causes behind your symptoms and design an integrative, sustainable and science-based approach. I believe that when you understand what is happening in your body, you feel empowered. That is why I explain the mechanisms behind your condition in simple language. For me, the therapeutic relationship matters as much as the nutritional treatment: where there is trust, there is commitment, and with it, real progress.',
+      "I'm a registered dietitian-nutritionist (MAD01541) and I see patients online. I work mostly with women who have lived for a long time with something that never quite settles: near-daily bloating, painful periods, off-range blood tests or a tiredness that won't lift. Many have already tried everything.\n\nMy work begins by finding out what is happening in your body and explaining it in plain words. Then we change your habits step by step, at a pace you can keep up, so that eating becomes a pleasure that also looks after you.",
     'about.section.cta': 'Learn more',
 
     // Contact page
@@ -236,7 +236,7 @@ export const ui = {
       'Fees are non-refundable because the slot is reserved exclusively for you. You can reschedule with at least 24 hours notice; with less notice it is not possible to cancel or reschedule (except force majeure), and a missed appointment counts as completed.',
 
     // Page metadata
-    'about.page.description': 'Find information about my story, values, goals and more.',
+    'about.page.description': "I'm Alexandra, a registered dietitian-nutritionist (MAD01541). Find out who I am, what I have studied and how I work in my online consultations.",
     'about.page.title': 'About me · Alexandra',
     'contact.page.description': 'Contact our team to learn more about how we can help you.',
     'contact.page.title': 'Contact · Alexandra',
@@ -331,8 +331,8 @@ export const ui = {
     'about.title': 'Sobre mí',
     'about.subtitle': 'Conoce más sobre mi enfoque de la nutrición',
     'about.section.title': 'Sobre mí',
-    'about.heading.title': 'Sobre Alexandra',
-    'about.heading.subtitle': 'Pasión por la salud y los resultados.',
+    'about.heading.title': 'Hola, soy Alexandra',
+    'about.heading.subtitle': 'Entiende qué le pasa a tu cuerpo. Y vuelve a comer tranquila.',
     'about.mission.title': 'Mi misión',
     'about.mission.paragraph1':
       'Desde muy pequeña he sabido que mi pasión es ayudar a las personas mediante la salud. Por eso, me esforcé al máximo para poder obtener excelencia académica y así poder acceder a una carrera que me permitiera cumplir mi sueño. Tras el bachillerato, donde obtuve la mejor media de mi centro y matrícula de honor, empecé la carrera de Ciencias Biomédicas en la Universidad Autónoma de Barcelona.',
@@ -355,7 +355,7 @@ export const ui = {
     'about.values.respect.description':
       'Trato a cada persona con empatía, comprensión y respeto por sus necesidades, valores y circunstancias únicas.',
     'about.section.description':
-      'Como dietista-nutricionista, me implico al máximo para que cada persona que acompaño se sienta escuchada, comprendida y motivada. A través de una anamnesis rigurosa identifico los factores que están en la raíz del problema, para así diseñar un abordaje integral, sostenible y respaldado científicamente. Creo que cuando el paciente entiende lo que ocurre en su cuerpo, se empodera. Por eso explico con un lenguaje sencillo los mecanismos fisiopatológicos implicados. Para mí, la relación terapéutica es tan importante como el tratamiento nutricional ya que cuando hay confianza, hay adherencia y con ella, verdadero progreso.',
+      'Soy dietista-nutricionista colegiada (MAD01541) y paso consulta online. Trabajo sobre todo con mujeres que llevan tiempo con algo que no termina de ir bien: hinchazón casi a diario, reglas que duelen, una analítica alterada o un cansancio que no se va. Muchas ya han probado de todo.\n\nMi trabajo empieza por averiguar qué ocurre en tu cuerpo y explicártelo con palabras claras. Después cambiamos tus hábitos poco a poco, a un ritmo que puedas mantener, para que comer vuelva a ser un placer que también cuide de ti.',
     'about.section.cta': 'Saber más',
 
     // Contact page
@@ -507,7 +507,7 @@ export const ui = {
       'El importe no es reembolsable porque ese horario queda reservado exclusivamente para ti. Puedes cambiar la cita avisando con al menos 24 horas de antelación; con menos tiempo no es posible cancelar ni reprogramar (salvo fuerza mayor), y si no asistes la consulta se considera realizada.',
 
     // Page metadata
-    'about.page.description': 'Encuentra información sobre mi historia, valores, objetivos y más.',
+    'about.page.description': 'Soy Alexandra, dietista-nutricionista colegiada (MAD01541). Te cuento quién soy, qué he estudiado y cómo trabajo en consulta online.',
     'about.page.title': 'Sobre mí · Alexandra',
     'contact.page.description':
       'Contacta con nuestro equipo para aprender más sobre cómo podemos ayudarte.',
